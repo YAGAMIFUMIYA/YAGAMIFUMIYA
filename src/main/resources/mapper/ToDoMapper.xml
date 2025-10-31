@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.webapplicationtodo.repository.ToDoMapper">
+        <!--    全件検索-->
+        <select id="selectAll" resultType="com.example.webapplicationtodo.entity.ToDo">
+            SELECT id,
+            todo,
+            detail,
+            created_at AS createdAt,
+            update_at AS updateAt
+            FROM todos
+        </select>
+
+        <select id="selectById" parameterType="int" resultType="com.example.webapplicationtodo.entity.ToDo">
+            SELECT id,
+            todo,
+            detail,
+            created_at AS createdAt,
+            update_at AS updateAt
+            FROM todos
+            WHERE id = #{id};
+        </select>
+
+        <insert id="insert" parameterType="com.example.webapplicationtodo.entity.ToDo" useGeneratedKeys="true" keyProperty="id">
+            INSERT INTO todos (todo, detail, created_at, update_at)
+            VALUES (#{todo}, #{detail}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+        </insert>
+
+        <update id="update" parameterType="com.example.webapplicationtodo.entity.ToDo">
+            UPDATE todos
+            SET todo = #{todo},
+            detail = #{detail},
+            update_at = CURRENT_TIMESTAMP
+            WHERE id = #{id};
+        </update>
+
+        <delete id="delete" parameterType="int">
+            DELETE FROM todos WHERE id = #{id};
+        </delete>
+
+    </mapper>

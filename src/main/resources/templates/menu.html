@@ -1,27 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>メニュー</title>
 </head>
 <body>
-<h2>メニュー画面</h2>
+<h2>メニュー画面 microsoftaccount</h2>
+<h1>ようこそ [[${user}]] さん！</h1><br>
+
+<!--<a th:href="@{/}">ホームへ</a><br>-->
+<a th:href="@{/todos}">投稿一覧へ</a><br>
+<a th:href="@{/posts/form}">新規投稿フォームへ</a><br
 <hr>
-<a sec:authorize="hasAuthority('ADMIN')" th:href="@{/todos}">ToDo一覧へ</a><br>
-<div sec:authorize="hasAuthority('USER')">
-    【一般権限で表示される部分】
-</div>
-<div sec:authentication="name">
-    ログイン情報のname値に書き換わる
-</div>
-<div th:text="${#authentication.principal.displayname}">
-新たに追加したdisplayname値に書き換わる
-</div>
-<div sec:authorize="isAuthenticated()">
-    認証された場合に表示される
-</div>
-<!--ログアウト-->
+<!--<a sec:authorize="hasAuthority('ADMIN')" th:href="@{/todos}">ToDo一覧へ</a><br>-->
+
+<!--<div sec:authorize="hasAuthority('USER')">-->
+<!--    【一般権限で表示される部分】-->
+<!--</div>-->
+
+<!--&lt;!&ndash; sec:authentication は認証情報の name を表示する簡易方法（残しても良い） &ndash;&gt;-->
+<!--<div sec:authentication="name">-->
+<!--    ログイン情報のname値に書き換わる-->
+<!--</div>-->
+
+<!--&lt;!&ndash; 修正: model の user を優先表示し、無ければ認証名(#authentication.name) を使う安全な書き方 &ndash;&gt;-->
+<!--<div th:text="${user != null ? user : (#authentication != null ? #authentication.name : 'Guest')}">-->
+<!--    新たに追加したdisplayname値に書き換わる-->
+<!--</div>-->
+
+<!--<div sec:authorize="isAuthenticated()">-->
+<!--    認証された場合に表示される-->
+<!--</div>-->
+
+<!-- ログアウト -->
 <form th:action="@{/logout}" method="post">
     <input type="submit" value="ログアウト">
 </form>

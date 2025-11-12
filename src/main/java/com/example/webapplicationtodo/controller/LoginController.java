@@ -1,19 +1,20 @@
 package com.example.webapplicationtodo.controller;
 
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.example.webapplicationtodo.form.LoginForm;
-
 @Controller
-@RequestMapping("/login")
+//@RequestMapping("/")
 public class LoginController {
-
-    @GetMapping
-    public String showLogin(@ModelAttribute LoginForm form){
-//        templatesフォルダ配下のlogin.htmlを表示
-        return "login";
+    @GetMapping("/")public String menu(Model model, OAuth2AuthenticationToken authentication){
+        if(authentication != null){
+            var name = authentication.getPrincipal().getAttributes().get("name");
+            model.addAttribute("user", name);
+        }
+        return "todo/list";
     }
+
 }

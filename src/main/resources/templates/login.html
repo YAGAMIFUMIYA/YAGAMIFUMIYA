@@ -1,31 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ログイン</title>
-</head>
-<body>
-<h2>ログイン画面</h2>
-<!--エラー表示-->
-<div th:if="${param.error}">
-    <p style="color: red;">usernameまたはpasswordが違います</p>
-</div>
-<!--ログアウト表示-->
-<div th:if="${param.logout}">
-    <p style="color: blue;">ログアウトしました</p>
-</div>
-<form th:action="@{/authentication}" method="post" th:object="${loginForm}">
-    <div>
-        <label for="username">username</label>
-        <input type="text" th:field="*{usernameInput}">
-    </div>
-    <div>
-        <label for="password">password</label>
-        <input type="password" th:field="*{passwordInput}">
-    </div>
-    <div>
-        <input type="submit" value="login">
-    </div>
-</form>
-</body>
-</html>
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>ログイン</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>ログイン画面</h2>-->
+<!--&lt;!&ndash;エラー表示&ndash;&gt;-->
+<!--<div th:if="${param.error}">-->
+<!--    <p style="color: red;">usernameまたはpasswordが違います</p>-->
+<!--</div>-->
+<!--&lt;!&ndash;ログアウト表示&ndash;&gt;-->
+<!--<div th:if="${param.logout}">-->
+<!--    <p style="color: blue;">ログアウトしました</p>-->
+<!--</div>-->
+<!--<form th:action="@{/authentication}" method="post" th:object="${loginForm}">-->
+<!--    <div>-->
+<!--        <label for="username">username</label>-->
+<!--        <input type="text" th:field="*{usernameInput}">-->
+<!--    </div>-->
+<!--    <div>-->
+<!--        <label for="password">password</label>-->
+<!--        <input type="password" th:field="*{passwordInput}">-->
+<!--    </div>-->
+<!--    <div>-->
+<!--        <input type="submit" value="login">-->
+<!--    </div>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->
